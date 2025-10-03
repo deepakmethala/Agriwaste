@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Agriculture Waste Management — AgriWaste</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Tailwind for quick styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- INLINED: small local styles (removed external css/styles.css reference) -->
+<style>
+/* ===================== General Animations ===================== */
+
+/* Smooth fade-in animation for forms */
+.fade-in {
+  animation: fadeIn 0.8s ease forwards;
+  opacity: 0;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Button hover animations */
+button {
+  transition: all 0.3s ease;
+}
+button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Input focus animations */
+input, select, textarea {
+  transition: all 0.3s ease;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 5px 2px #4ade80; /* Tailwind green-400 */
+  border-color: #22c55e; /* Tailwind green-500 */
+}
+
+/* Tab or section transitions */
+.form-section {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.form-section.hidden {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+.form-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+/* Container styling */
+.container {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===================== Hero Heading Animation ===================== */
+.animated-heading {
+  font-family: 'Poppins', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 0.15em solid #22c55e; /* Tailwind green-500 cursor */
+  width: 0;
+  margin: auto;
+  animation: typing 3s steps(25, end) forwards, blink-caret 0.75s step-end infinite;
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 22ch } /* Adjust to number of letters in heading */
+}
+
+@keyframes blink-caret {
+  50% { border-color: transparent; }
+}
+
+/* ===================== Marketplace Images ===================== */
+#marketItems {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 per row */
+  gap: 1rem;
+}
+
+#marketItems .market-item {
+  aspect-ratio: 1 / 1; /* keeps square */
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  background-color: #f3f4f6; /* light gray placeholder if image is small */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+#marketItems .market-item:hover img {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+}
+
+
+
+#marketItems .market-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.market-item-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ===================== Forms & Modals ===================== */
+form {
+  transition: all 0.3s ease;
+}
+
+.market-grid { 
+  display: grid; 
+  gap: 1rem; 
+  grid-template-columns: 1fr; 
+}
+@media (min-width: 768px) { 
+  .market-grid { grid-template-columns: repeat(3, 1fr); } 
+}
+
+#modalOverlay { transition: opacity .15s ease; }
+
+input, select, textarea {
+  border: 1px solid #d1d5db; /* Tailwind gray-300 */
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 5px 2px #4ade80;
+  outline: none;
+}
+
+button {
+  border-radius: 0.5rem;
+}
+
+/* ===================== Utility Helpers ===================== */
+.container { 
+  max-width: 1100px; 
+  margin-left: auto; 
+  margin-right: auto; 
+  padding-left: 1rem; 
+  padding-right: 1rem; 
+}
+
+</style>
+
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Navbar -->
+  <header class="bg-green-700 text-white shadow-md">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">AgriWaste</h1>
+      <nav class="space-x-4 hidden md:flex">
+        <a href="#home" class="hover:text-yellow-300">Home</a>
+        <a href="#farmers" class="hover:text-yellow-300">Farmers</a>
+        <a href="#buyers" class="hover:text-yellow-300">Buyers</a>
+        <a href="#marketplace" class="hover:text-yellow-300">Marketplace</a>
+        <a href="#contact" class="hover:text-yellow-300">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="adminBtn" class="bg-yellow-400 text-green-800 px-3 py-1 rounded hover:bg-yellow-500">Admin Login</button>
+        <button id="sellerLoginBtn" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Seller Login</button>
+        <button id="buyerLoginBtn" class="bg-indigo-600 text-white px-3 py-1 rounded hover:bg-indigo-700">Buyer Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="bg-green-100 py-16 text-center">
+    <div class="container mx-auto">
+      <h1 class="animated-heading text-4xl font-bold text-green-700 text-center my-8"></h1>
+
+      <p class="mt-4 text-lg text-gray-700">Farmers can register their crop waste, companies can buy it for biogas, compost, or recycling.</p>
+      <div class="mt-6 flex items-center justify-center gap-4">
+        <a href="#marketplace" class="bg-green-700 text-white px-5 py-2 rounded-lg hover:bg-green-800">View Marketplace</a>
+        <a href="#buyers" class="bg-green-700 text-white px-5 py-2 rounded-lg hover:bg-green-800">BUY WASTE</a>
+        <a href="#farmers" class="bg-green-700 text-white px-5 py-2 rounded-lg hover:bg-green-800">SELL WASTE</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace -->
+  <section id="marketplace" class="container mx-auto py-10 px-4">
+    <h3 class="text-3xl font-bold text-center text-green-700">Marketplace</h3>
+    <p class="text-center text-gray-600 mt-2">Browse available agricultural waste for sale.</p>
+
+    <div class="max-w-4xl mx-auto mt-6 flex flex-wrap gap-2 items-center justify-center market-filter">
+      <input id="filterCity" type="text" placeholder="City" class="p-2 border rounded-lg w-40">
+      <input id="filterDistrict" type="text" placeholder="District" class="p-2 border rounded-lg w-40">
+      <input id="filterState" type="text" placeholder="State" class="p-2 border rounded-lg w-40">
+      <button id="applyFilterBtn" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800">Apply</button>
+      <button id="clearFilterBtn" class="bg-gray-200 text-gray-800 px-3 py-1 rounded hover:bg-gray-300">Clear</button>
+    </div>
+    <p id="filterInfo" class="text-center text-sm text-gray-600 mt-2"></p>
+
+    <div id="marketItems" class="market-grid mt-6"></div>
+
+  </section>
+
+
+
+  <!-- Farmer Registration -->
+  <section id="farmers" class="container mx-auto py-10 px-4">
+    <h3 class="text-3xl font-bold text-center text-green-700">Farmer Registration</h3>
+    <form id="farmerForm" class="max-w-xl mx-auto mt-6 bg-white shadow-md rounded-lg p-6 space-y-4" enctype="multipart/form-data">
+      <input id="farmerName" type="text" placeholder="Farmer Name" class="w-full p-3 border rounded-lg" required>
+      <input id="farmerLocation" type="text" placeholder="Village / Locality" class="w-full p-3 border rounded-lg" required>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="farmerCity" type="text" placeholder="City" class="p-3 border rounded-lg">
+        <input id="farmerDistrict" type="text" placeholder="District" class="p-3 border rounded-lg">
+        <input id="farmerState" type="text" placeholder="State" class="p-3 border rounded-lg">
+      </div>
+
+      <input id="wasteType" type="text" placeholder="Type of Waste (e.g., Paddy, Wheat, Sugarcane)" class="w-full p-3 border rounded-lg" required>
+      <input id="wasteQty" type="number" placeholder="Approx. Quantity (in tons)" class="w-full p-3 border rounded-lg" required min="0.001" step="0.001">
+      <input id="wastePrice" type="number" placeholder="Expected Price (₹)" class="w-full p-3 border rounded-lg" required min="0">
+
+      <div class="flex gap-3">
+        <button type="submit" class="bg-green-700 text-white px-6 py-2 rounded-lg">Register Waste</button>
+      </div>
+
+      <!-- NEW: upload photo + geo-capture -->
+      <div class="mt-4">
+        <label class="block text-sm text-gray-600">Upload photo (optional)</label>
+        <input id="wastePhoto" type="file" accept="image/*" capture="environment" class="mt-2">
+        <!-- ADDED: image URL + google search -->
+        <div class="mt-2 flex gap-2 items-center">
+          <input id="imageUrlInput" type="text" placeholder="Paste image URL (or use Google search)" class="flex-1 p-2 border rounded-lg">
+          <button id="loadImageUrlBtn" type="button" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700">Load</button>
+          <button id="searchGoogleBtn" type="button" class="bg-gray-200 text-gray-800 px-3 py-1 rounded hover:bg-gray-300">Search Google</button>
+        </div>
+        <div class="mt-2">
+          <img id="imagePreview" src="" alt="preview" class="hidden w-full h-40 object-cover rounded-md border">
+        </div>
+        <div class="mt-2 flex items-center gap-2">
+          <button id="captureLocationBtn" type="button" class="bg-gray-200 text-gray-800 px-3 py-1 rounded">Capture Location</button>
+          <span id="geoStatus" class="text-sm text-gray-600"></span>
+        </div>
+        <input id="farmerLat" type="hidden">
+        <input id="farmerLng" type="hidden">
+      </div>
+
+      <div class="mt-4">
+        <label class="block text-sm text-gray-600">Seller token (paste to manage your listings)</label>
+        <div class="flex gap-2 mt-2">
+          <input id="sellerTokenInput" type="text" placeholder="Paste your seller token here" class="flex-1 p-2 border rounded-lg">
+          <button id="setSellerTokenBtn" type="button" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Set Token</button>
+        </div>
+        <p id="currentSellerInfo" class="mt-2 text-sm text-gray-600"></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- Buyer/Company Registration (ADDED from new 2.0) -->
+  <section id="buyers" class="bg-gray-100 py-10 px-4">
+    <h3 class="text-3xl font-bold text-center text-green-700">Buyer / Company Registration</h3>
+    <form id="buyerForm" class="max-w-xl mx-auto mt-6 bg-white shadow-md rounded-lg p-6 space-y-4">
+      <input id="buyerName" type="text" placeholder="Company Name" class="w-full p-3 border rounded-lg" required>
+      <input id="industryType" type="text" placeholder="Industry Type (e.g., Biogas, Compost, Biofuel)" class="w-full p-3 border rounded-lg" required>
+      <input id="contactPerson" type="text" placeholder="Contact Person" class="w-full p-3 border rounded-lg" required>
+      <input id="buyerEmail" type="email" placeholder="Email Address" class="w-full p-3 border rounded-lg" required>
+      <button type="submit" class="bg-green-700 text-white px-6 py-2 rounded-lg">Register Company</button>
+    </form>
+  </section>
+
+  <!-- Contact (ADDED from new 2.0) -->
+  <section id="contact" class="container mx-auto py-10 px-4">
+    <h3 class="text-3xl font-bold text-center text-green-700">Contact Us</h3>
+    <form class="max-w-xl mx-auto mt-6 bg-white shadow-md rounded-lg p-6 space-y-4">
+      <input type="text" placeholder="Your Name" class="w-full p-3 border rounded-lg">
+      <input type="email" placeholder="Your Email" class="w-full p-3 border rounded-lg">
+      <textarea placeholder="Your Message" rows="4" class="w-full p-3 border rounded-lg"></textarea>
+      <button type="submit" class="bg-green-700 text-white px-6 py-2 rounded-lg">Send Message</button>
+    </form>
+  </section>
+
+  <!-- --- Modals (BUYER / SELLER / ADMIN / BUY QUANTITY / DISPLAY-NAME) --- -->
+  <div id="modalOverlay" class="fixed inset-0 bg-black bg-opacity-40 hidden z-40"></div>
+
+  <!-- Buyer Login Modal -->
+  <div id="buyerLoginModal" class="fixed inset-0 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+      <h4 class="text-lg font-semibold mb-3">Buyer Login</h4>
+      <form id="buyerLoginForm" class="space-y-3">
+        <input id="modalBuyerEmail" type="email" placeholder="Buyer Email" class="w-full p-3 border rounded-lg" required>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-cancel class="px-4 py-2 rounded bg-gray-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-green-700 text-white">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Seller Login / Token Modal -->
+  <div id="sellerLoginModal" class="fixed inset-0 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+      <h4 class="text-lg font-semibold mb-3">Seller Login / Set Token</h4>
+      <form id="sellerLoginForm" class="space-y-3">
+        <input id="modalSellerToken" type="text" placeholder="Seller Token" class="w-full p-3 border rounded-lg" required>
+        <input id="modalSellerDisplay" type="text" placeholder="Display name (optional)" class="w-full p-3 border rounded-lg">
+        <div class="flex justify-end gap-2">
+          <button type="button" data-cancel class="px-4 py-2 rounded bg-gray-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-white">Set Token</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="adminLoginModal" class="fixed inset-0 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+      <h4 class="text-lg font-semibold mb-3">Admin Login</h4>
+      <form id="adminLoginForm" class="space-y-3">
+        <input id="modalAdminPass" type="password" placeholder="Admin password" class="w-full p-3 border rounded-lg" required>
+        <div class="flex justify-end gap-2">
+          <button type="button" data-cancel class="px-4 py-2 rounded bg-gray-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-yellow-400 text-green-800">Login</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Buy Quantity Modal -->
+  <div id="buyModal" class="fixed inset-0 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+      <h4 id="buyModalTitle" class="text-lg font-semibold mb-3">Buy</h4>
+      <form id="buyForm" class="space-y-3">
+        <div class="text-sm text-gray-700" id="buyItemInfo"></div>
+        <input id="buyQtyInput" type="number" placeholder="Quantity (tons)" class="w-full p-3 border rounded-lg" required min="0.001" step="0.001">
+        <div class="flex justify-end gap-2">
+          <button type="button" data-cancel class="px-4 py-2 rounded bg-gray-200">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded bg-yellow-400 text-green-800">Place Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Seller display name (after create) -->
+  <div id="sellerDisplayModal" class="fixed inset-0 flex items-center justify-center hidden z-50 p-4">
+    <div class="bg-white rounded-lg shadow-lg w-full max-w-md p-6">
+      <h4 class="text-lg font-semibold mb-3">Set seller display name</h4>
+      <form id="sellerDisplayForm" class="space-y-3">
+        <input id="modalSellerDisplayName" type="text" placeholder="Display name shown to buyers" class="w-full p-3 border rounded-lg">
+        <div class="flex justify-end gap-2">
+          <button type="button" data-cancel class="px-4 py-2 rounded bg-gray-200">Skip</button>
+          <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-white">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+   <!-- Dashboard Modal -->
+<div id="dashboardModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+  <div class="bg-white rounded-2xl p-6 max-w-4xl w-full relative shadow-lg overflow-y-auto max-h-[90vh]">
+    <button id="closeModal" class="absolute top-2 right-4 text-red-500 text-2xl font-bold">&times;</button>
+    <div id="dashboardContent"></div>
+  </div>
+</div>
+
+  <footer class="bg-green-700 text-white text-center py-6">
+    <p>© 2025 AgriWaste Platform. All rights reserved.</p>
+  </footer>
+  <script>
+// Add fade-in effect to all forms on page load
+document.addEventListener('DOMContentLoaded', () => {
+  const forms = document.querySelectorAll('form');
+  forms.forEach(f => f.classList.add('fade-in'));
+});
+
+// Optional: smooth tab switching if you have multiple form sections
+const tabs = document.querySelectorAll('.tab-btn');
+const sections = document.querySelectorAll('.form-section');
+
+tabs.forEach((tab, i) => {
+  tab.addEventListener('click', () => {
+    sections.forEach(s => s.classList.remove('visible'));
+    sections.forEach(s => s.classList.add('hidden'));
+    sections[i].classList.remove('hidden');
+    sections[i].classList.add('visible');
+  });
+});
+const heading = document.querySelector('.animated-heading');
+heading.textContent = "Turn Waste into Wealth";
+
+document.addEventListener('DOMContentLoaded', () => {
+  const heading = document.querySelector('.animated-heading');
+  heading.textContent = "Turn Waste into Wealth";
+
+  // Add fade-in to forms
+  document.querySelectorAll('form').forEach(f => f.classList.add('fade-in'));
+});
+</script>
+
+  <script src="script.js"></script>
+  </body>
+</html>
